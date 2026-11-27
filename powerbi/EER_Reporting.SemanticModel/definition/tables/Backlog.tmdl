@@ -1,0 +1,54 @@
+table Backlog
+	lineageTag: 7fb7e0e2-0e3c-5e3e-b39d-74e95fd6108a
+
+	column id
+		dataType: string
+		lineageTag: 36e56617-5d21-514e-9452-110f412f5570
+		summarizeBy: none
+		sourceColumn: id
+
+	column improvement
+		dataType: string
+		lineageTag: cb058430-0e1a-5c65-93ce-f059ee584159
+		summarizeBy: none
+		sourceColumn: improvement
+
+	column theme
+		dataType: string
+		lineageTag: 640a7364-1da2-51bb-9bc6-5501ef7ad618
+		summarizeBy: none
+		sourceColumn: theme
+
+	column impact
+		dataType: string
+		lineageTag: 064e97a7-9902-5a89-a92a-ca0c9ee70826
+		summarizeBy: none
+		sourceColumn: impact
+
+	column effort
+		dataType: string
+		lineageTag: 65345956-cd90-51a8-9f87-194921f9a1b2
+		summarizeBy: none
+		sourceColumn: effort
+
+	column evidence
+		dataType: string
+		lineageTag: 2724d981-3e77-59fe-b904-e1a65e8094a1
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column priority
+		dataType: string
+		lineageTag: d0dff74d-f11b-5f0c-92eb-af1dad4c6cd3
+		summarizeBy: none
+		sourceColumn: priority
+
+	partition Backlog = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "backlog.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"id", type text}, {"improvement", type text}, {"theme", type text}, {"impact", type text}, {"effort", type text}, {"evidence", type text}, {"priority", type text}}, "en-US")
+				in
+					Typed

@@ -1,0 +1,18 @@
+table Zone
+	lineageTag: 223bb2e9-5933-5fc7-b9b5-10e57ca5db91
+
+	column zone
+		dataType: string
+		lineageTag: b4ca364d-4f77-5ab6-a17a-79a7618d1d40
+		summarizeBy: none
+		sourceColumn: zone
+
+	partition Zone = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "zone.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"zone", type text}}, "en-US")
+				in
+					Typed

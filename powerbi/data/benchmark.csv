@@ -1,0 +1,6 @@
+query,legacy_median_s,optimized_median_s,speedup,same_result
+q1_monthly_report,0.6812,0.0174,39.2,True
+q1b_raw_pruned,0.7033,0.2264,3.1,True
+q2_rolling_7d,0.584,0.32,1.8,True
+q3_contract_in_force,0.0678,0.0577,1.2,True
+q4_margin_mom,0.036,0.0071,5.0,True

@@ -1,0 +1,350 @@
+{
+  "market": {
+    "ree_demand_2025_gwh": 256340,
+    "ree_demand_2026_jan_oct_gwh": 218945,
+    "ree_demand_2025_jan_oct_gwh": 212470,
+    "ree_demand_first_day_mwh": 585943,
+    "omie_avg_2025": 67.45,
+    "omie_avg_2026_jan_oct": 83.55,
+    "omie_days": 667,
+    "omie_periods": 44379,
+    "omie_days_24": 273,
+    "omie_days_96": 394,
+    "omie_2025_10_15_p1": 118.28,
+    "omie_2025_10_15_p96": 110.24,
+    "pvpc_avg": 141.74,
+    "spot_avg": 73.58,
+    "eurostat": {
+      "2024-S2": 0.2408,
+      "2025-S1": 0.2612,
+      "2025-S2": 0.2669,
+      "2026-S1": 0.2509
+    },
+    "eurostat_updated": "2026-10-19",
+    "holidays_2025": 32,
+    "holidays_2025_national": 10,
+    "extracted_on": "2026-11-27"
+  },
+  "legacy": {
+    "months_negative_legacy_margin": 12,
+    "first_negative_month": "2025-10",
+    "cost_overstatement_eur_oct25_oct26": 2910309,
+    "true_cost_eur_oct25_oct26": 969508,
+    "true_margin_eur_oct25_oct26": 456074,
+    "legacy_margin_eur_oct25_oct26": -2453918,
+    "cost_ratio_after_min": 4.0,
+    "cost_ratio_after_max": 4.013,
+    "legacy_margin_per_kwh_2026_10": -0.514,
+    "trusted_margin_per_kwh_2026_10": -0.0209,
+    "double_count_kwh": {
+      "2025-10-26": 1076.2,
+      "2026-10-25": 1145.5
+    }
+  },
+  "silent": {
+    "points": 85,
+    "hours": 24480,
+    "kwh_imputed": 31587,
+    "by_segment": {
+      "Residential": 25,
+      "SME": 60
+    },
+    "customer_months_gap_over_5pct_feb": 64,
+    "customer_months_gap_after_imputation_feb": 0,
+    "sme_zone_e_feb_metered_drop": null
+  },
+  "data": {
+    "rows_in_export": 40633016,
+    "duplicate_rows": 7200,
+    "gap_rows": 462,
+    "supply_points": 3000,
+    "customers": 2851,
+    "hours": 16056,
+    "readings": 40625816,
+    "months": 22,
+    "customers_active_oct26": 2326
+  },
+  "pipeline": {
+    "files": 22,
+    "rows_read": 40633016,
+    "rows_written": 40625816,
+    "seconds_total": 315.0,
+    "peak_memory_gb": 0.43,
+    "chunk_rows": 1000000,
+    "raw_gzip_mb": 190.5,
+    "parquet_mb": 71.8,
+    "exact_duplicates_dropped": 7200,
+    "missing_hours": 462,
+    "suspect_zero_rows": 24480,
+    "estimated_rows": 243134,
+    "naive_vs_typed": {
+      "file": "readings_2025-01.csv.gz",
+      "rows": 1926984,
+      "naive_mb": 410.4,
+      "typed_mb": 29.2,
+      "naive_read_s": 1.2,
+      "memory_saving": 0.929
+    }
+  },
+  "simpson": {
+    "Residential|2025": {
+      "margin_per_kwh": 0.028,
+      "kwh_share": 0.804,
+      "n_customers": 2550
+    },
+    "Residential|2026": {
+      "margin_per_kwh": 0.024,
+      "kwh_share": 0.631,
+      "n_customers": 2320
+    },
+    "SME|2025": {
+      "margin_per_kwh": 0.066,
+      "kwh_share": 0.196,
+      "n_customers": 173
+    },
+    "SME|2026": {
+      "margin_per_kwh": 0.0601,
+      "kwh_share": 0.369,
+      "n_customers": 241
+    },
+    "Total|2025": {
+      "margin_per_kwh": 0.0355,
+      "kwh_share": 1.0,
+      "n_customers": 2723
+    },
+    "Total|2026": {
+      "margin_per_kwh": 0.0373,
+      "kwh_share": 1.0,
+      "n_customers": 2561
+    }
+  },
+  "price_increase": {
+    "churn_before": 0.0069,
+    "churn_after": 0.0127,
+    "churn_other_before": 0.0093,
+    "churn_other_after": 0.0064,
+    "margin_jan_feb": 0.0815,
+    "margin_mar_oct": 0.0631,
+    "price_jan_feb": 0.1244,
+    "price_mar_oct": 0.1394,
+    "cost_jan_feb": 0.0429,
+    "cost_mar_oct": 0.0763,
+    "extra_margin_eur_mar_oct": 21817,
+    "churn_multiple": 1.8405797101449275
+  },
+  "false_signal": {
+    "2025-08": {
+      "kwh_per_point_mom": -0.4,
+      "points_vs_july": 1.187,
+      "churn_rate": 0.009
+    },
+    "2026-08": {
+      "kwh_per_point_mom": -0.393,
+      "points_vs_july": 0.989,
+      "churn_rate": 0.0
+    },
+    "sme_churn_avg_other_months": 0.0087
+  },
+  "daytype": {
+    "Residential|National holiday": 9.5,
+    "Residential|Saturday": 9.6,
+    "Residential|Sunday": 9.6,
+    "Residential|Working day": 9.0,
+    "SME|National holiday": 14.3,
+    "SME|Saturday": 21.4,
+    "SME|Sunday": 14.1,
+    "SME|Working day": 42.9
+  },
+  "leak": {
+    "auc_leaky": 1.0,
+    "auc_no_flag": 0.913,
+    "auc_asof": 0.511,
+    "ap_asof": 0.011,
+    "base_rate_test": 0.0097
+  },
+  "bench": {
+    "q1_monthly_report": {
+      "query": "q1_monthly_report",
+      "legacy_median_s": 0.6812,
+      "optimized_median_s": 0.0174,
+      "speedup": 39.2,
+      "same_result": true,
+      "legacy_rows_scanned": 5516532,
+      "optimized_rows_scanned": 64324,
+      "legacy_slowest_operator": "READ_PARQUET (2.80s)",
+      "optimized_slowest_operator": "HASH_GROUP_BY (0.00s)",
+      "runs": 5
+    },
+    "q1b_raw_pruned": {
+      "query": "q1b_raw_pruned",
+      "legacy_median_s": 0.7033,
+      "optimized_median_s": 0.2264,
+      "speedup": 3.1,
+      "same_result": true,
+      "legacy_rows_scanned": 5516532,
+      "optimized_rows_scanned": 3648767,
+      "legacy_slowest_operator": "READ_PARQUET (3.19s)",
+      "optimized_slowest_operator": "HASH_GROUP_BY (0.21s)",
+      "runs": 5
+    },
+    "q2_rolling_7d": {
+      "query": "q2_rolling_7d",
+      "legacy_median_s": 0.584,
+      "optimized_median_s": 0.32,
+      "speedup": 1.8,
+      "same_result": true,
+      "legacy_rows_scanned": 491592,
+      "optimized_rows_scanned": 248021,
+      "legacy_slowest_operator": "HASH_JOIN (0.49s)",
+      "optimized_slowest_operator": "WINDOW (0.88s)",
+      "runs": 5
+    },
+    "q3_contract_in_force": {
+      "query": "q3_contract_in_force",
+      "legacy_median_s": 0.0678,
+      "optimized_median_s": 0.0577,
+      "speedup": 1.2,
+      "same_result": true,
+      "legacy_rows_scanned": 229400,
+      "optimized_rows_scanned": 59864,
+      "legacy_slowest_operator": "FILTER (0.04s)",
+      "optimized_slowest_operator": "ASOF_JOIN (0.10s)",
+      "runs": 5
+    },
+    "q4_margin_mom": {
+      "query": "q4_margin_mom",
+      "legacy_median_s": 0.036,
+      "optimized_median_s": 0.0071,
+      "speedup": 5.0,
+      "same_result": true,
+      "legacy_rows_scanned": 105736,
+      "optimized_rows_scanned": 54041,
+      "legacy_slowest_operator": "HASH_GROUP_BY (0.01s)",
+      "optimized_slowest_operator": "HASH_GROUP_BY (0.00s)",
+      "runs": 5
+    }
+  },
+  "spark": {
+    "groups": 44,
+    "rows_aggregated_by_spark": "all readings",
+    "max_abs_diff_kwh": 0.0,
+    "max_abs_diff_cost_eur": 3.4924596548080444e-10,
+    "total_kwh_spark": 19578632.39,
+    "total_kwh_duckdb": 19578632.39,
+    "spark_seconds": 210.8,
+    "input": "pyarrow -> Spark (Arrow), one monthly partition at a time",
+    "equal_to_0_01": true
+  },
+  "tests": {
+    "passed": 16,
+    "total": 16
+  },
+  "checks": {
+    "fail": 1,
+    "warn": 2,
+    "total": 9
+  },
+  "commentary": "In 2026-10, EER supplied 935 MWh (-5.2% on the previous month). Gross margin on energy was -0.0413 EUR/kWh for residential customers (-0.0198 on the month) and 0.0104 EUR/kWh for SMEs (-0.0214). Monthly churn was 1.0% of 2,127 residential customers and 0.0% of 221 SME customers. 1 of 9 automated data checks are failing and are handled in the trusted layer.",
+  "backlog": [
+    {
+      "id": "B01",
+      "improvement": "Join readings and prices on UTC time, never on local time",
+      "theme": "Correctness",
+      "impact": "High",
+      "effort": "Low",
+      "evidence": "Removes the double count of the repeated 02:00 on 25-hour days (2,222 kWh over 2 days)",
+      "priority": "P1"
+    },
+    {
+      "id": "B02",
+      "improvement": "Average the 4 quarter-hour prices of each hour (or meter at 15 min)",
+      "theme": "Correctness",
+      "impact": "High",
+      "effort": "Low",
+      "evidence": "Energy cost was overstated x4.0-4.013 since Oct 2025 (2,910,309 EUR over 13 months); legacy margin turned negative",
+      "priority": "P1"
+    },
+    {
+      "id": "B03",
+      "improvement": "Automated data checks before every refresh (DST days, price steps, duplicates, gaps, silent meters)",
+      "theme": "Trust",
+      "impact": "High",
+      "effort": "Low",
+      "evidence": "9 checks in sql/02; a failed check blocks the refresh instead of a wrong report",
+      "priority": "P1"
+    },
+    {
+      "id": "B05",
+      "improvement": "Partition-aware SQL and a monthly fact table built once",
+      "theme": "Speed",
+      "impact": "High",
+      "effort": "Low",
+      "evidence": "Monthly report x39.2 faster (0.68 s to 17 ms), same result",
+      "priority": "P1"
+    },
+    {
+      "id": "B04",
+      "improvement": "Silent-meter detection, imputation and billed-vs-metered reconciliation",
+      "theme": "Trust",
+      "impact": "High",
+      "effort": "Medium",
+      "evidence": "85 points, 24,480 hours, 31,587 kWh restored in Feb 2026",
+      "priority": "P2"
+    },
+    {
+      "id": "B06",
+      "improvement": "Report margin per kWh by segment next to the total (Simpson)",
+      "theme": "Decisions",
+      "impact": "Medium",
+      "effort": "Low",
+      "evidence": "The total rose while every segment fell: the mix moved to SMEs",
+      "priority": "P2"
+    },
+    {
+      "id": "B08",
+      "improvement": "Feature review for the churn model: as-of features only",
+      "theme": "Decisions",
+      "impact": "Medium",
+      "effort": "Low",
+      "evidence": "final_invoice_flag removed: AUC 1.00 was a leak, 0.51 is the honest figure",
+      "priority": "P2"
+    },
+    {
+      "id": "B09",
+      "improvement": "Price-change monitor: price, margin vs the old price and churn of the offer, before / after",
+      "theme": "Decisions",
+      "impact": "Medium",
+      "effort": "Low",
+      "evidence": "SME Fixed churn x1.8 after the 1 Mar 2026 increase",
+      "priority": "P2"
+    },
+    {
+      "id": "B07",
+      "improvement": "Seasonality-aware alerts (same month last year, working-day calendar)",
+      "theme": "Decisions",
+      "impact": "Medium",
+      "effort": "Medium",
+      "evidence": "Stops the August SME drop and holidays being read as churn",
+      "priority": "P3"
+    },
+    {
+      "id": "B10",
+      "improvement": "Monthly commentary from templates, LLM draft only behind a number check",
+      "theme": "Efficiency",
+      "impact": "Low",
+      "effort": "Low",
+      "evidence": "Every figure in the text is checked against the facts table",
+      "priority": "P3"
+    }
+  ],
+  "latest": {
+    "Residential": {
+      "margin_per_kwh": -0.0413,
+      "n_customers": 2125
+    },
+    "SME": {
+      "margin_per_kwh": 0.0104,
+      "n_customers": 221
+    }
+  }
+}

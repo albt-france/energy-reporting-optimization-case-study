@@ -1,0 +1,5 @@
+version,features,roc_auc_test,avg_precision_test,train_rows,test_rows,test_churners,base_rate_test
+v1 first draft (leaky),"segment, offer, zone, tenure_months, price_change, final_invoice_flag, kwh_ratio_month",1.0,1.0,34644.0,16834.0,163.0,0.0097
+v1 without final_invoice_flag,"segment, offer, zone, tenure_months, price_change, kwh_ratio_month",0.913,0.746,34644.0,16834.0,163.0,0.0097
+v2 as-of features,"segment, offer, zone, tenure_months, price_change, trend_prev",0.511,0.011,34644.0,16834.0,163.0,0.0097
+check: churn rate when final_invoice_flag = 1,share of flagged rows that are churners,,1.0,,,,

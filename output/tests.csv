@@ -1,0 +1,17 @@
+test_id,description,passed,detail
+T01,"No duplicate (point, UTC hour) key left after the pipeline",True,duplicate keys: 0
+T02,Pipeline drops every re-sent row and finds the communication gaps,True,dropped 7200 of 7200; gaps found 462 of 462
+T03,Every reading has a price for its UTC hour,True,40625816 readings
+T04,Trusted layer: kWh and energy cost within 0.1% of the true values and of billed kWh,True,"kWh -0.0014%, cost -0.0009% vs truth; kWh -0.0014% vs billed"
+T05,Published marts: no group of fewer than 5 customers,True,min group size 5
+T06,Event 1: legacy counts the repeated 02:00 of each 25-hour day twice (and nothing else),True,2025-10: +1076.2 kWh; 2026-10: +1145.5 kWh
+T07,"Event 2: legacy energy cost x4 from Oct 2025 (quarter-hour prices summed), exact before",True,"ratio before 1.0000, from Oct 2025 4.000-4.013"
+T08,"Event 3: the silent meters are all found, and only them",True,"85 points found, 85 planted"
+T09,"Event 4: SME Fixed price +0.015 EUR/kWh on 1 Mar 2026, then churn rises 1.5x+ and above other SME offers",True,price 0.1244 -> 0.1394 EUR/kWh; churn 0.69% -> 1.27% a month
+T10,Event 5 (Simpson): margin per kWh falls in each segment but rises in total,True,Residential 0.0280 -> 0.0240; SME 0.0660 -> 0.0601; Total 0.0355 -> 0.0373
+T11,Event 6: the leaky churn model looks perfect; the as-of model is excluded from the leak,True,"AUC leaky 1.000, as-of 0.511"
+T12,"Event 7: rebuilt monthly report at least 10x faster, same result; every pair returns the same result",True,q1_monthly_report x39.2; q1b_raw_pruned x3.1; q2_rolling_7d x1.8; q3_contract_in_force x1.2; q4_margin_mom x5.0
+T13,Event 8 (false signal): SME kWh per point drops 20%+ in August while 97%+ of points stay supplied,True,"2025-08: kWh/point -40%, points 118.7% of July; 2026-08: kWh/point -39%, points 98.9% of July"
+T14,The legacy report run as found reproduces the published legacy KPI table,True,2025-10 true; 2026-10 true
+T15,"PySpark = DuckDB to 0.01 (kWh and EUR, by month and segment); skipped without Java",True,"max diff 0.000000 kWh, 0.000000 EUR, 44 groups (pyarrow -> Spark (Arrow), one monthly partition at a time)"
+T16,Commentary: every template number exists in the facts; an invented number is rejected,True,3 templates checked

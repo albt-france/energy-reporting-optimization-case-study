@@ -1,0 +1,93 @@
+table _Measures
+	lineageTag: 0aee399f-4469-5d2f-a3eb-d1f9f82e3af1
+
+	measure 'Consumption MWh' = DIVIDE ( SUM ( Margin[kwh] ), 1000 )
+		formatString: #,0
+		displayFolder: Energy
+		lineageTag: 644bea83-3813-5508-86c2-6e1960d4b423
+
+	measure 'Revenue EUR' = SUM ( Margin[revenue_eur] )
+		formatString: #,0
+		displayFolder: Margin
+		lineageTag: eacab10d-fc35-5555-85e3-f9c82e165536
+
+	measure 'Energy Cost EUR' = SUM ( Margin[cost_eur] )
+		formatString: #,0
+		displayFolder: Margin
+		lineageTag: 324420ea-8024-50ae-b9bb-a6bc88957bbf
+
+	measure 'Gross Margin EUR' = [Revenue EUR] - [Energy Cost EUR]
+		formatString: #,0
+		displayFolder: Margin
+		lineageTag: 42f895bf-4564-58c9-ab76-514ac726740b
+
+	measure 'Margin per kWh' = DIVIDE ( [Gross Margin EUR], SUM ( Margin[kwh] ) )
+		formatString: 0.0000
+		displayFolder: Margin
+		lineageTag: cd5dfb4d-7163-5e8e-bfbb-f2f29f08d61d
+
+	measure 'Margin per kWh MoM' = VAR i = MAX ( 'Date'[month_index] ) RETURN [Margin per kWh] - CALCULATE ( [Margin per kWh], REMOVEFILTERS ( 'Date' ), 'Date'[month_index] = i - 1 )
+		formatString: +0.0000;-0.0000;0.0000
+		displayFolder: Margin
+		lineageTag: 3440ccd6-2558-5011-9336-d49f2df33e3f
+
+	measure 'Consumption MoM %' = VAR i = MAX ( 'Date'[month_index] ) VAR prev = CALCULATE ( [Consumption MWh], REMOVEFILTERS ( 'Date' ), 'Date'[month_index] = i - 1 ) RETURN DIVIDE ( [Consumption MWh] - prev, prev )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Energy
+		lineageTag: 37422a01-56fc-5279-8acb-3861fb7383da
+
+	measure 'Active Customers' = SUM ( Churn[active] )
+		formatString: #,0
+		displayFolder: Churn
+		lineageTag: 81b03054-049e-51c3-bed3-23accdab3e63
+
+	measure 'Churned Customers' = SUM ( Churn[churned] )
+		formatString: #,0
+		displayFolder: Churn
+		lineageTag: 4a7e09c1-bac8-51bd-b96c-9ed12ceed8dc
+
+	measure 'Churn Rate' = DIVIDE ( [Churned Customers], [Active Customers] )
+		formatString: 0.00%
+		displayFolder: Churn
+		lineageTag: 26d69acd-a073-5ead-97c0-300384ecb333
+
+	measure 'Legacy Energy Cost EUR' = SUM ( 'Legacy KPIs'[energy_cost_eur] )
+		formatString: #,0
+		displayFolder: Legacy
+		lineageTag: 0f9e8ba9-b692-50b4-8c83-e9016c5b681a
+
+	measure 'Legacy Margin per kWh' = DIVIDE ( SUM ( 'Legacy KPIs'[gross_margin_eur] ), SUM ( 'Legacy KPIs'[kwh] ) )
+		formatString: 0.0000
+		displayFolder: Legacy
+		lineageTag: eae943bb-b776-5ec8-8dd9-61a26169a373
+
+	measure 'Legacy Cost Error %' = DIVIDE ( [Legacy Energy Cost EUR], [Energy Cost EUR] ) - 1
+		formatString: 0%
+		displayFolder: Legacy
+		lineageTag: b10fbcf8-253c-5966-9b47-7de5b10bbdeb
+
+	measure 'OMIE Average EUR MWh' = AVERAGE ( Market[omie_avg_eur_mwh] )
+		formatString: 0.00
+		displayFolder: Market
+		lineageTag: 659b989c-64e7-54cf-bc15-dbbbfa0a450a
+
+	measure 'Checks Failing' = COUNTROWS ( FILTER ( 'Quality Checks', 'Quality Checks'[status] = "FAIL" ) )
+		formatString: 0
+		displayFolder: Data quality
+		lineageTag: d6ef3946-b21f-5e3f-800e-e69d05a99ebb
+
+	measure 'Best SQL Speed-up' = MAX ( 'SQL Benchmark'[speedup] )
+		formatString: 0.0
+		displayFolder: Data quality
+		lineageTag: ff03f06f-afcb-53c7-92b9-865dd54bd149
+
+	column _
+		dataType: string
+		isHidden
+		lineageTag: d089a48c-6c40-52e3-9446-3519ed4e3ac3
+		summarizeBy: none
+		sourceColumn: _
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [_ = text], {})

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy reporting case study</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+         font-family: 'Segoe UI', Arial, sans-serif; background: #F4F4F2; color: #0B0B0B; padding: 24px; }
+  main { max-width: 760px; background: #FCFCFB; border: 1px solid #E1E0D9; border-radius: 10px; padding: 32px 36px; }
+  h1 { font-size: 26px; margin: 0 0 10px; line-height: 1.2; }
+  p { color: #52514E; font-size: 15px; line-height: 1.5; margin: 0 0 18px; }
+  .tags span { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 8px; border-radius: 4px; margin-right: 6px; }
+  .pub { background: #E3EEFB; color: #1C5CAB; } .sim { background: #FBE9E0; color: #9A3B12; }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  a.btn { text-decoration: none; padding: 11px 18px; border-radius: 6px; font-weight: 600; font-size: 15px; border: 1px solid #2A78D6; }
+  a.primary { background: #2A78D6; color: #fff; } a.secondary { color: #2A78D6; background: #fff; }
+  footer { margin-top: 18px; font-size: 12px; color: #898781; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>From slow, fragile reports to a trusted analytics layer</h1>
+  <p>Rebuilding the reporting of Example Energy Retail (EER), a fictional Spanish electricity retailer, on 46 million hourly
+     meter readings: pandas pipeline, SQL that is right and fast, a PySpark cross-check, dashboards and a prioritised improvement backlog.</p>
+  <div class="tags"><span class="pub">PUBLIC DATA</span>Spanish market (OMIE, REE, Eurostat) &nbsp; <span class="sim">SIMULATED</span>EER</div>
+  <div class="buttons">
+    <a class="btn primary" href="report/eer-reporting-case-study.pdf">Read the report (PDF)</a>
+    <a class="btn secondary" href="dashboard/">Open the interactive dashboard</a>
+  </div>
+</main>
+<footer>Independent case study based on public data · fictional company · not affiliated with any employer or client</footer>
+</body>
+</html>

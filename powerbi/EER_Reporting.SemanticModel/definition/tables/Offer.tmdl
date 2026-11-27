@@ -1,0 +1,18 @@
+table Offer
+	lineageTag: 3ccc26f9-5dde-5c4b-a4e7-c2ef1a487862
+
+	column offer
+		dataType: string
+		lineageTag: 90a644db-a1cc-53cf-834e-e89607ef89d5
+		summarizeBy: none
+		sourceColumn: offer
+
+	partition Offer = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "offer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"offer", type text}}, "en-US")
+				in
+					Typed

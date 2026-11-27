@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "EER_Reporting"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "63d27347-005d-5a1d-92f0-7893dfab82a0"
+  }
+}

@@ -1,0 +1,26 @@
+# regenerated data (python run_all.py), never published
+data/raw/
+data/public/
+data/simulated/*
+!data/simulated/legacy_report.sql
+!data/simulated/legacy_kpis.csv
+data/_hidden_truth.csv
+data/*.duckdb
+data/*.duckdb.wal
+build/
+output/_*
+output/*.log
+# secrets
+.env
+# tooling and caches
+__pycache__/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+DECISIONS.md
+*.pbix
+**/.pbi/
+cache.abf
+localSettings.json
+PREP_*.md

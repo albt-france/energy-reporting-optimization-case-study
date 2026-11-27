@@ -1,0 +1,2 @@
+groups,rows_aggregated_by_spark,max_abs_diff_kwh,max_abs_diff_cost_eur,total_kwh_spark,total_kwh_duckdb,spark_seconds,input,equal_to_0_01
+44,all readings,0.0,3.4924596548080444e-10,19578632.39,19578632.39,210.8,"pyarrow -> Spark (Arrow), one monthly partition at a time",True

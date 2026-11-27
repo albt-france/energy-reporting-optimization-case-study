@@ -1,0 +1,5 @@
+grp,period,churned,active_customer_months,monthly_churn_rate
+SME Fixed,1. Jan 2025 - Feb 2026,5.0,722.0,0.006925207756232687
+SME Fixed,2. Mar - Oct 2026,11.0,868.0,0.012672811059907835
+SME other offers,1. Jan 2025 - Feb 2026,8.0,863.0,0.009269988412514484
+SME other offers,2. Mar - Oct 2026,6.0,942.0,0.006369426751592357

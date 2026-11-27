@@ -1,0 +1,52 @@
+table 'Legacy KPIs'
+	lineageTag: b6f5143e-a478-5335-81be-0bfc744087d5
+
+	column month
+		dataType: string
+		lineageTag: 5611523c-08ff-5a2d-bbfa-44736741ea01
+		summarizeBy: none
+		sourceColumn: month
+
+	column segment
+		dataType: string
+		lineageTag: 8d874a69-d993-5a16-b8fd-42e5a443b66c
+		summarizeBy: none
+		sourceColumn: segment
+
+	column kwh
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a92d78bc-26e6-5825-b8ad-efb950542dfb
+		summarizeBy: none
+		sourceColumn: kwh
+
+	column energy_cost_eur
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a25572c9-d3ee-577e-996a-c2269d643cc5
+		summarizeBy: none
+		sourceColumn: energy_cost_eur
+
+	column revenue_eur
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 07ef8067-ba79-5377-b646-62adda1d8a62
+		summarizeBy: none
+		sourceColumn: revenue_eur
+
+	column gross_margin_eur
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1d387ece-f411-5ead-9b79-0a78b18897bd
+		summarizeBy: none
+		sourceColumn: gross_margin_eur
+
+	partition 'Legacy KPIs' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "legacy.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"month", type text}, {"segment", type text}, {"kwh", type number}, {"energy_cost_eur", type number}, {"revenue_eur", type number}, {"gross_margin_eur", type number}}, "en-US")
+				in
+					Typed

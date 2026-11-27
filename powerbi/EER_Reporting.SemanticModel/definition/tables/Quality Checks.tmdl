@@ -1,0 +1,48 @@
+table 'Quality Checks'
+	lineageTag: faabb893-246b-52a3-93c4-4d83be2a38f2
+
+	column check_id
+		dataType: string
+		lineageTag: 1384617e-cc7e-506c-948b-891c05543f73
+		summarizeBy: none
+		sourceColumn: check_id
+
+	column check_name
+		dataType: string
+		lineageTag: 75e6134c-b4f4-5948-9fca-093f56e25946
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column value
+		dataType: string
+		lineageTag: 351642fb-77f3-52c0-afcf-8aaef5dbdf4f
+		summarizeBy: none
+		sourceColumn: value
+
+	column expected
+		dataType: string
+		lineageTag: 34ffe811-2877-592c-895c-e3bca814d20b
+		summarizeBy: none
+		sourceColumn: expected
+
+	column status
+		dataType: string
+		lineageTag: 77bfcb0e-adbb-5447-a609-c0caf919b4ff
+		summarizeBy: none
+		sourceColumn: status
+
+	column detail
+		dataType: string
+		lineageTag: 8c2886d4-092a-5adf-b3ab-add32886244a
+		summarizeBy: none
+		sourceColumn: detail
+
+	partition 'Quality Checks' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "quality.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"check_id", type text}, {"check_name", type text}, {"value", type text}, {"expected", type text}, {"status", type text}, {"detail", type text}}, "en-US")
+				in
+					Typed

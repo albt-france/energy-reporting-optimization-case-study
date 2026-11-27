@@ -1,0 +1,38 @@
+table Date
+	lineageTag: abebf8aa-2b70-53e5-9e2a-ca3e92a37380
+
+	column month
+		dataType: string
+		lineageTag: 49dfd7d4-766f-51c0-b4a3-13709395c8ff
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_start
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 0313aed7-e8df-581b-9662-ba1440d89ee9
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column year
+		dataType: string
+		lineageTag: 3d4fa57b-5520-5eff-b48a-95fa97663d6f
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_index
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0832b7e8-a9f6-56bf-9343-79097df0990e
+		summarizeBy: none
+		sourceColumn: month_index
+
+	partition Date = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"month", type text}, {"month_start", type date}, {"year", type text}, {"month_index", Int64.Type}}, "en-US")
+				in
+					Typed

@@ -1,0 +1,71 @@
+table Margin
+	lineageTag: 0426e0e4-9b91-5628-b0f3-c4d01c69777f
+
+	column month
+		dataType: string
+		lineageTag: 796a7ee8-7784-5d96-807e-7c20e2bb3e15
+		summarizeBy: none
+		sourceColumn: month
+
+	column segment
+		dataType: string
+		lineageTag: 66d6a678-5be7-5009-9a1f-a56e565aa53f
+		summarizeBy: none
+		sourceColumn: segment
+
+	column offer
+		dataType: string
+		lineageTag: f5691dcc-00b0-5c38-b0eb-2002cdecd351
+		summarizeBy: none
+		sourceColumn: offer
+
+	column zone
+		dataType: string
+		lineageTag: f28f6ccb-6252-57e3-a4c7-1e73d6ca592f
+		summarizeBy: none
+		sourceColumn: zone
+
+	column n_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: eaa5a70f-9a91-5ab8-96b1-dd0ef3f732ae
+		summarizeBy: none
+		sourceColumn: n_customers
+
+	column kwh
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b5224de3-182a-5488-bb4f-fdb1b471af1c
+		summarizeBy: none
+		sourceColumn: kwh
+
+	column revenue_eur
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dd768064-70e5-5577-baf0-6d8197ed45c9
+		summarizeBy: none
+		sourceColumn: revenue_eur
+
+	column cost_eur
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3a296f1b-85bc-53ea-935b-403528427c76
+		summarizeBy: none
+		sourceColumn: cost_eur
+
+	column margin_eur
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 604d41d6-3e80-5ec3-afaf-f592ce17ebcc
+		summarizeBy: none
+		sourceColumn: margin_eur
+
+	partition Margin = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "margin.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"month", type text}, {"segment", type text}, {"offer", type text}, {"zone", type text}, {"n_customers", Int64.Type}, {"kwh", type number}, {"revenue_eur", type number}, {"cost_eur", type number}, {"margin_eur", type number}}, "en-US")
+				in
+					Typed

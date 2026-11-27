@@ -1,0 +1,39 @@
+relationship rel_01
+	fromColumn: Margin.month
+	toColumn: Date.month
+
+relationship rel_02
+	fromColumn: Margin.segment
+	toColumn: Segment.segment
+
+relationship rel_03
+	fromColumn: Margin.offer
+	toColumn: Offer.offer
+
+relationship rel_04
+	fromColumn: Margin.zone
+	toColumn: Zone.zone
+
+relationship rel_05
+	fromColumn: Churn.month
+	toColumn: Date.month
+
+relationship rel_06
+	fromColumn: Churn.segment
+	toColumn: Segment.segment
+
+relationship rel_07
+	fromColumn: Churn.offer
+	toColumn: Offer.offer
+
+relationship rel_08
+	fromColumn: Market.month
+	toColumn: Date.month
+
+relationship rel_09
+	fromColumn: 'Legacy KPIs'.month
+	toColumn: Date.month
+
+relationship rel_10
+	fromColumn: 'Legacy KPIs'.segment
+	toColumn: Segment.segment

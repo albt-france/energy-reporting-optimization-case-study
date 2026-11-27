@@ -1,0 +1,9 @@
+segment,day_type,kwh_per_point_day,days
+Residential,National holiday,9.511307975727707,14
+Residential,Saturday,9.580526655539114,84
+Residential,Sunday,9.6029170091221,84
+Residential,Working day,8.98541548069539,425
+SME,National holiday,14.295243715921075,14
+SME,Saturday,21.350665009511083,84
+SME,Sunday,14.122918733500455,84
+SME,Working day,42.93699631886224,425

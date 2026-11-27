@@ -1,0 +1,22 @@
+{
+  "files": 22,
+  "rows_read": 40633016,
+  "rows_written": 40625816,
+  "seconds_total": 315.0,
+  "peak_memory_gb": 0.43,
+  "chunk_rows": 1000000,
+  "raw_gzip_mb": 190.5,
+  "parquet_mb": 71.8,
+  "exact_duplicates_dropped": 7200,
+  "missing_hours": 462,
+  "suspect_zero_rows": 24480,
+  "estimated_rows": 243134,
+  "naive_vs_typed": {
+    "file": "readings_2025-01.csv.gz",
+    "rows": 1926984,
+    "naive_mb": 410.4,
+    "typed_mb": 29.2,
+    "naive_read_s": 1.2,
+    "memory_saving": 0.929
+  }
+}

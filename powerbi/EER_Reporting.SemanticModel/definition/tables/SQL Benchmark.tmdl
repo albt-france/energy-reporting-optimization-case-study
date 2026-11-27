@@ -1,0 +1,45 @@
+table 'SQL Benchmark'
+	lineageTag: bc3eb34f-cb5e-541c-96ee-f3fb80910de7
+
+	column query
+		dataType: string
+		lineageTag: 24836c2b-ff46-54db-9c11-dc550f6428c1
+		summarizeBy: none
+		sourceColumn: query
+
+	column legacy_median_s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 128a106d-7e21-5cab-9701-36e464a6cb66
+		summarizeBy: none
+		sourceColumn: legacy_median_s
+
+	column optimized_median_s
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a8fcc9c9-8a9e-57a5-9084-009a621b5d52
+		summarizeBy: none
+		sourceColumn: optimized_median_s
+
+	column speedup
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 74134f8d-f286-5a4f-9cb9-46e5a26ef68d
+		summarizeBy: none
+		sourceColumn: speedup
+
+	column same_result
+		dataType: boolean
+		lineageTag: 284aaf1e-b537-51b1-9dd7-983655c73b0c
+		summarizeBy: none
+		sourceColumn: same_result
+
+	partition 'SQL Benchmark' = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "benchmark.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"query", type text}, {"legacy_median_s", type number}, {"optimized_median_s", type number}, {"speedup", type number}, {"same_result", type logical}}, "en-US")
+				in
+					Typed

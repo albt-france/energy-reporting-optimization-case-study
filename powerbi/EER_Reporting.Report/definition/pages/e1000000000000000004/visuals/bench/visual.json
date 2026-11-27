@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "bench",
+  "position": {
+    "x": 659,
+    "y": 156,
+    "z": 5000,
+    "height": 872,
+    "width": 603,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SQL Benchmark"
+                    }
+                  },
+                  "Property": "query"
+                }
+              },
+              "queryRef": "SQL Benchmark.query",
+              "nativeQueryRef": "query"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SQL Benchmark"
+                    }
+                  },
+                  "Property": "legacy_median_s"
+                }
+              },
+              "queryRef": "SQL Benchmark.legacy_median_s",
+              "nativeQueryRef": "legacy_median_s"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SQL Benchmark"
+                    }
+                  },
+                  "Property": "optimized_median_s"
+                }
+              },
+              "queryRef": "SQL Benchmark.optimized_median_s",
+              "nativeQueryRef": "optimized_median_s"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SQL Benchmark"
+                    }
+                  },
+                  "Property": "speedup"
+                }
+              },
+              "queryRef": "SQL Benchmark.speedup",
+              "nativeQueryRef": "speedup"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#52514E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SQL: legacy vs rebuilt (seconds)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

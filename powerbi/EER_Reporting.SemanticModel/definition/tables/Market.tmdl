@@ -1,0 +1,53 @@
+table Market
+	lineageTag: 316ffdd1-57fb-5e14-8d30-2fae219c05b9
+
+	column month
+		dataType: string
+		lineageTag: 1a08e0b3-dca1-5244-837d-b5e63521eed9
+		summarizeBy: none
+		sourceColumn: month
+
+	column omie_avg_eur_mwh
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f8074ee6-f1c1-5775-8cef-4619c9ea6ef7
+		summarizeBy: none
+		sourceColumn: omie_avg_eur_mwh
+
+	column omie_min_eur_mwh
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 72f31613-3e7f-5af7-b2f5-61a671a0bef8
+		summarizeBy: none
+		sourceColumn: omie_min_eur_mwh
+
+	column omie_max_eur_mwh
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ae6752b1-6004-535e-aab4-9fa1aef7d26c
+		summarizeBy: none
+		sourceColumn: omie_max_eur_mwh
+
+	column n_periods
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7fc35244-0682-5077-9538-80419fad1246
+		summarizeBy: none
+		sourceColumn: n_periods
+
+	column step_min
+		dataType: int64
+		formatString: #,0
+		lineageTag: 18531eae-eb14-5c59-ac07-8cf59b12aa9b
+		summarizeBy: none
+		sourceColumn: step_min
+
+	partition Market = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "market.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"month", type text}, {"omie_avg_eur_mwh", type number}, {"omie_min_eur_mwh", type number}, {"omie_max_eur_mwh", type number}, {"n_periods", Int64.Type}, {"step_min", Int64.Type}}, "en-US")
+				in
+					Typed

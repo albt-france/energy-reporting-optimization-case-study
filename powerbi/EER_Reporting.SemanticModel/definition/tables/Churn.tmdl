@@ -1,0 +1,44 @@
+table Churn
+	lineageTag: 34b0f198-4789-5650-932f-85dd6f3b7f6e
+
+	column month
+		dataType: string
+		lineageTag: c565e9c3-d2e8-57a4-9ed7-a0f9a273a154
+		summarizeBy: none
+		sourceColumn: month
+
+	column segment
+		dataType: string
+		lineageTag: 35747417-083a-5564-b006-de5ed885fae2
+		summarizeBy: none
+		sourceColumn: segment
+
+	column offer
+		dataType: string
+		lineageTag: 74ef186b-6279-59b5-8dec-aee46bedcd6f
+		summarizeBy: none
+		sourceColumn: offer
+
+	column active
+		dataType: int64
+		formatString: #,0
+		lineageTag: 276c888f-b8e2-5792-bdd0-1af5443ba142
+		summarizeBy: none
+		sourceColumn: active
+
+	column churned
+		dataType: int64
+		formatString: #,0
+		lineageTag: e65a7f6a-2044-5b25-8a17-2d19a4bf0055
+		summarizeBy: none
+		sourceColumn: churned
+
+	partition Churn = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "churn.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"month", type text}, {"segment", type text}, {"offer", type text}, {"active", Int64.Type}, {"churned", Int64.Type}}, "en-US")
+				in
+					Typed

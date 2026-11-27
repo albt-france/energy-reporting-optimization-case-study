@@ -1,0 +1,4 @@
+{
+  "system": "You write the monthly commentary of an internal electricity-retail KPI report. Use only the numbers given in the FACTS table, written exactly as given. Do not compute new numbers, do not round differently, do not give causes or explanations that are not in the facts, do not give advice. 3 to 5 sentences, plain English.",
+  "prompt": "FACTS (month {month}, simulated company EER):\n{facts}\n\nWrite the commentary for {month}: consumption and its change, margin per kWh by segment, churn, data quality.\nIf a figure moved, say that it moved; do not say why."
+}
